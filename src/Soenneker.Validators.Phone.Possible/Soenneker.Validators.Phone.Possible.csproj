@@ -46,7 +46,7 @@
     </ItemGroup>
 
     <ItemGroup>
-        <PackageReference Include="Soenneker.Utils.Libphonenumber" Version="11.0.292" />
-        <PackageReference Include="Soenneker.Validators.Validator" Version="11.0.756" />
+        <PackageReference Include="Soenneker.Utils.Libphonenumber" Version="11.0.294" />
+        <PackageReference Include="Soenneker.Validators.Validator" Version="11.0.757" />
     </ItemGroup>
 </Project>
