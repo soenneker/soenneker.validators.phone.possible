@@ -23,6 +23,11 @@ public sealed class PhonePossibleValidator : Validator.Validator, IPhonePossible
     {
         PhoneNumberUtil instance = await _libphonenumberUtil.Get(cancellationToken).NoSync();
 
+        return Parse(instance, number, defaultRegion);
+    }
+
+    private static PhoneNumber? Parse(PhoneNumberUtil instance, string number, string defaultRegion)
+    {
         try
         {
             return instance.Parse(number, defaultRegion);
@@ -44,7 +49,7 @@ public sealed class PhonePossibleValidator : Validator.Validator, IPhonePossible
     {
         PhoneNumberUtil instance = await _libphonenumberUtil.Get(cancellationToken).NoSync();
 
-        PhoneNumber? parsedPhoneNumber = await Parse(phoneNumber, defaultRegion, cancellationToken).NoSync();
+        PhoneNumber? parsedPhoneNumber = Parse(instance, phoneNumber, defaultRegion);
 
         if (parsedPhoneNumber == null)
             return false;
